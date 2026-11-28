@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bandhan Marriage (बंधन मैरिज) — Bilingual Matchmaking Demo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #090c14;
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.15);
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg-base);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    /* Ambient Camera Bokeh Background */
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #172038 0%, #090c14 60%, #05070d 100%);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(55px);
+      opacity: 0.45;
+      animation: floatBokeh 14s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 340px; height: 340px; top: -60px; left: -50px; background: #ec4899; }
+    .orb-2 { width: 400px; height: 400px; bottom: -90px; right: -70px; background: #6366f1; animation-delay: -4s; }
+    .orb-3 { width: 260px; height: 260px; top: 42%; left: 55%; background: #f59e0b; opacity: 0.25; animation-delay: -8s; }
+    @keyframes floatBokeh {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -24px) scale(1.12); }
+    }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .spring-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .spring-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(244, 114, 182, 0.45);
+    }
+    .focus-ring {
+      box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.45), 0 0 20px rgba(244, 114, 182, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Camera Bokeh Backdrop -->
+  <div class="bokeh-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Firebase-Ready Config Hook (Add real config later without changing UI) -->
+  <script>
+    window.BANDHAN_CONFIG = {
+      appName: "Bandhan Marriage",
+      freeTrialMessages: 5,
+      firebase: { enabled: false, config: null }
+    };
+  </script>
+
+  <div id="app" class="max-w-6xl mx-auto px-4 pb-24 pt-4"></div>
+
+  <script>
+    const STORAGE_KEY = "bandhan_marriage_demo_v2";
+
+    const COMMUNITIES = [
+      { id: "ALL", hi: "सभी जाति / समुदाय", en: "All Communities" },
+      { id: "Vaishnav / Bairagi", hi: "वैष्णव / बैरागी", en: "Vaishnav / Bairagi" },
+      { id: "Brahmin", hi: "ब्राह्मण (Brahmin)", en: "Brahmin" },
+      { id: "Rajput", hi: "राजपूत (Rajput)", en: "Rajput" },
+      { id: "Agrawal / Jain", hi: "अग्रवाल / जैन", en: "Agrawal / Jain" },
+      { id: "Patel / Patidar", hi: "पटेल / पाटीदार", en: "Patel / Patidar" },
+      { id: "Yadav / Ahir", hi: "यादव / अहीर", en: "Yadav / Ahir" },
+      { id: "Sharma / Mishra", hi: "शर्मा / मिश्रा", en: "Sharma / Mishra" },
+      { id: "Other", hi: "अन्य समुदाय", en: "Other Community" }
+    ];
+
+    const PLANS = [
+      {
+        id: "plan_200",
+        price: 200,
+        quota: 25,
+        hiName: "लिमिटेड चैट",
+        enName: "Limited Chat",
+        hiDesc: "25 चैट मैसेज तक बातचीत",
+        enDesc: "Up to 25 chat messages"
+      },
+      {
+        id: "plan_500",
+        price: 500,
+        quota: 100,
+        hiName: "मोर चैट",
+        enName: "More Chat",
+        hiDesc: "100 चैट मैसेज + प्राथमिकता",
+        enDesc: "100 chat messages + priority"
+      },
+      {
+        id: "plan_1000",
+        price: 1000,
+        quota: 999999,
+        hiName: "फुल / प्राइम चैट",
+        enName: "Full / Prime Chat",
+        hiDesc: "अनलिमिटेड चैट + Prime बैज",
+        enDesc: "Unlimited chat + Prime badge"
+      }
+    ];
+
+    const INITIAL_PROFILES = [
+      {
+        id: "p1",
+        forGender: "Female",
+        name: "Ananya Sharma",
+        age: 25,
+        preferredAgeRange: "26 - 30",
+        photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
+        community: "Brahmin",
+        subCaste: "Gaur",
+        religion: "Hindu",
+        city: "Jaipur",
+        district: "Jaipur",
+        state: "Rajasthan",
+        fullAddress: "Vaishali Nagar, Jaipur, Rajasthan",
+        education: "MBA (Finance)",
+        profession: "Financial Analyst",
+        familyInfo: "Father is a retired bank officer, mother is a homemaker, one younger brother.",
+        maritalStatus: "Never Married",
+        hobbies: "Classical music, reading, cooking",
+        preferredCities: "Jaipur, Bengaluru, Pune",
+        partnerPreference: "Educated, family-oriented groom working in corporate or business.",
+        verified: true
+      },
+      {
+        id: "p2",
+        forGender: "Male",
+        name: "Rohan Vaishnav",
+        age: 27,
+        preferredAgeRange: "23 - 27",
+        photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+        community: "Vaishnav / Bairagi",
+        subCaste: "Swami",
+        religion: "Hindu",
+        city: "Bengaluru",
+        district: "Bengaluru Urban",
+        state: "Karnataka",
+        fullAddress: "Rajajinagar, Bengaluru, Karnataka",
+        education: "B.Pharm & Business Diploma",
+        profession: "Pharmacy & Retail Entrepreneur",
+        familyInfo: "Joint-friendly values, parents living in Rajasthan, caring family.",
+        maritalStatus: "Never Married",
+        hobbies: "Bike rides, photography, fitness",
+        preferredCities: "Bengaluru, Jaipur, Bhilwara",
+        partnerPreference: "Understanding, respectful partner who values family and growth.",
+        verified: true
+      },
+      {
+        id: "p3",
+        forGender: "Female",
+        name: "Kavita Rathore",
+        age: 24,
+        preferredAgeRange: "25 - 29",
+        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+        community: "Rajput",
+        subCaste: "Rathore",
+        religion: "Hindu",
+        city: "Udaipur",
+        district: "Udaipur",
+        state: "Rajasthan",
+        fullAddress: "Fatehpura, Udaipur, Rajasthan",
+        education: "B.Arch",
+        profession: "Interior Architect",
+        familyInfo: "Traditional yet modern family; father runs a construction firm.",
+        maritalStatus: "Never Married",
+        hobbies: "Sketching, travel, heritage art",
+        preferredCities: "Udaipur, Jaipur, Ahmedabad",
+        partnerPreference: "Well-settled, honest, and supportive life partner.",
+        verified: false
+      },
+      {
+        id: "p4",
+        forGender: "Male",
+        name: "Siddharth Agrawal",
+        age: 28,
+        preferredAgeRange: "24 - 28",
+        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+        community: "Agrawal / Jain",
+        subCaste: "Bansal",
+        religion: "Hindu",
+        city: "Indore",
+        district: "Indore",
+        state: "Madhya Pradesh",
+        fullAddress: "Vijay Nagar, Indore, Madhya Pradesh",
+        education: "Chartered Accountant (CA)",
+        profession: "Senior Tax Consultant",
+        familyInfo: "Nuclear family with strong values; parents based in Indore.",
+        maritalStatus: "Never Married",
+        hobbies: "Badminton, finance podcasts, travel",
+        preferredCities: "Indore, Mumbai, Bengaluru",
+        partnerPreference: "Smart, cheerful, and family-oriented match.",
+        verified: true
+      }
+    ];
+
+    function defaultState() {
+      return {
+        lang: "hi",
+        step: "phone", // phone | otp | app
+        phone: "",
+        generatedOtp: "",
+        account: null, // { name, age, gender, city }
+        marriageProfile: null,
+        selectedCommunity: "ALL",
+        activeTab: "browse", // browse | myprofile | chats | admin
+        filters: {
+          gender: "ALL",
+          minAge: 18,
+          maxAge: 60,
+          city: "",
+          education: "",
+          profession: "",
+          maritalStatus: "ALL"
+        },
+        profiles: INITIAL_PROFILES,
+        interestedIds: [],
+        freeMessagesRemaining: 5,
+        activePlan: null, // { id, price, quota, remaining }
+        messagesByProfile: {
+          p1: [{ sender: "them", text: "Namaste! Thanks for connecting on Bandhan Marriage." }]
+        },
+        activeChatId: "p1",
+        viewProfileId: null,
+        showPaywallModal: false,
+        selectedPlanId: "plan_200",
+        paymentStatusMsg: ""
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        return { ...defaultState(), ...JSON.parse(raw) };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function t(hi, en) {
+      return state.lang === "hi" ? hi : en;
+    }
+
+    function getRemainingChatQuota() {
+      if (state.freeMessagesRemaining > 0) return state.freeMessagesRemaining;
+      if (state.activePlan && state.activePlan.remaining > 0) return state.activePlan.remaining;
+      return 0;
+    }
+
+    function consumeChatQuota() {
+      if (state.freeMessagesRemaining > 0) {
+        state.freeMessagesRemaining -= 1;
+        return true;
+      }
+      if (state.activePlan && state.activePlan.remaining > 0) {
+        state.activePlan.remaining -= 1;
+        return true;
+      }
+      return false;
+    }
+
+    function resetFreeTrial() {
+      state.freeMessagesRemaining = 5;
+      state.paymentStatusMsg = t(
+        "5 मुफ़्त मैसेज ट्रायल रीसेट हो गया है!",
+        "5 Free Trial Messages reset!"
+      );
+      saveState();
+      render();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "hi" ? "en" : "hi";
+      document.documentElement.lang = state.lang;
+      saveState();
+      render();
+    }
+
+    function sendOtp(e) {
+      e.preventDefault();
+      const digits = state.phone.replace(/\D/g, "");
+      if (digits.length < 10) {
+        alert(t("कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।", "Please enter a valid 10-digit mobile number."));
+        return;
+      }
+      state.phone = digits.slice(-10);
+      state.generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      state.step = "otp";
+      saveState();
+      render();
+    }
+
+    function verifyOtp(e) {
+      e.preventDefault();
+      const inputVal = document.getElementById("otpInput")?.value.trim();
+      if (!inputVal || inputVal.length < 4) {
+        alert(t("कृपया 4 अंकों का OTP दर्ज करें।", "Please enter the 4-digit OTP."));
+        return;
+      }
+      if (!state.account) {
+        state.account = {
+          name: "",
+          age: 25,
+          gender: "Male",
+          city: ""
+        };
+      }
+      state.step = "app";
+      saveState();
+      render();
+    }
+
+    function saveNormalAccount(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.account = {
+        name: fd.get("accName").trim(),
+        age: Number(fd.get("accAge")) || 25,
+        gender: fd.get("accGender"),
+        city: fd.get("accCity").trim()
+      };
+      saveState();
+      alert(t("Normal Account सेव हो गया!", "Normal Account saved!"));
+      render();
+    }
+
+    function handlePhotoUpload(inputEl, targetObj) {
+      const file = inputEl.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        targetObj.photo = reader.result;
+        saveState();
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveMarriageProfile(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const existingPhoto =
+        state.marriageProfile?.photo ||
+        "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80";
+
+      const profileData = {
+        id: state.marriageProfile?.id || "user_" + Date.now(),
+        forGender: fd.get("forGender"),
+        name: fd.get("fullName").trim(),
+        age: Number(fd.get("age")) || 25,
+        preferredAgeRange: fd.get("preferredAgeRange").trim() || "24 - 29",
+        photo: state.tempPhoto || existingPhoto,
+        community: fd.get("community"),
+        subCaste: fd.get("subCaste").trim(),
+        religion: fd.get("religion").trim(),
+        city: fd.get("city").trim(),
+        district: fd.get("district").trim(),
+        state: fd.get("state").trim(),
+        fullAddress: fd.get("fullAddress").trim(),
+        education: fd.get("education").trim(),
+        profession: fd.get("profession").trim(),
+        familyInfo: fd.get("familyInfo").trim(),
+        maritalStatus: fd.get("maritalStatus"),
+        hobbies: fd.get("hobbies").trim(),
+        preferredCities: fd.get("preferredCities").trim(),
+        partnerPreference: fd.get("partnerPreference").trim(),
+        verified: state.marriageProfile?.verified || false
+      };
+
+      state.marriageProfile = profileData;
+      state.tempPhoto = null;
+
+      const idx = state.profiles.findIndex((p) => p.id === profileData.id);
+      if (idx >= 0) {
+        state.profiles[idx] = profileData;
+      } else {
+        state.profiles.unshift(profileData);
+      }
+
+      saveState();
+      alert(
+        t(
+          "आपकी Marriage Profile सफलतापूर्वक सेव और अपडेट हो गई है!",
+          "Your Marriage Profile has been saved and updated!"
+        )
+      );
+      render();
+    }
+
+    function toggleInterest(profileId) {
+      if (state.interestedIds.includes(profileId)) {
+        state.interestedIds = state.interestedIds.filter((id) => id !== profileId);
+      } else {
+        state.interestedIds.push(profileId);
+      }
+      saveState();
+      render();
+    }
+
+    function openChatFor(profileId) {
+      state.activeChatId = profileId;
+      state.activeTab = "chats";
+      if (getRemainingChatQuota() <= 0) {
+        state.showPaywallModal = true;
+      }
+      saveState();
+      render();
+    }
+
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatMessageInput");
+      const text = input?.value.trim();
+      if (!text) return;
+
+      if (!consumeChatQuota()) {
+        state.showPaywallModal = true;
+        saveState();
+        render();
+        return;
+      }
+
+      const pid = state.activeChatId || state.profiles[0]?.id;
+      if (!state.messagesByProfile[pid]) {
+        state.messagesByProfile[pid] = [];
+      }
+      state.messagesByProfile[pid].push({
+        sender: "me",
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+
+      input.value = "";
+      saveState();
+      render();
+    }
+
+    function completeSimulatedPayment(e) {
+      e.preventDefault();
+      const plan = PLANS.find((p) => p.id === state.selectedPlanId) || PLANS[0];
+      state.activePlan = {
+        id: plan.id,
+        price: plan.price,
+        quota: plan.quota,
+        remaining: plan.quota
+      };
+      state.showPaywallModal = false;
+      state.paymentStatusMsg = t(
+        `₹${plan.price} (${plan.hiName}) प्लान सफलतापूर्वक एक्टिव हो गया है (Simulated Payment)।`,
+        `₹${plan.price} (${plan.enName}) plan activated (Simulated Payment).`
+      );
+      saveState();
+      render();
+    }
+
+    function adminToggleVerify(id) {
+      const p = state.profiles.find((item) => item.id === id);
+      if (p) p.verified = !p.verified;
+      saveState();
+      render();
+    }
+
+    function adminDeleteProfile(id) {
+      state.profiles = state.profiles.filter((item) => item.id !== id);
+      if (state.marriageProfile?.id === id) state.marriageProfile = null;
+      saveState();
+      render();
+    }
+
+    function adminAssignPlan(planId) {
+      const plan = PLANS.find((p) => p.id === planId);
+      if (!plan) return;
+      state.activePlan = {
+        id: plan.id,
+        price: plan.price,
+        quota: plan.quota,
+        remaining: plan.quota
+      };
+      state.paymentStatusMsg = t(
+        `Admin द्वारा ₹${plan.price} प्लान लागू किया गया।`,
+        `₹${plan.price} plan assigned by Admin.`
+      );
+      saveState();
+      render();
+    }
+
+    function getFilteredProfiles() {
+      return state.profiles.filter((p) => {
+        if (state.selectedCommunity !== "ALL" && p.community !== state.selectedCommunity) {
+          return false;
+        }
+        if (state.filters.gender !== "ALL" && p.forGender !== state.filters.gender) {
+          return false;
+        }
+        if (p.age < state.filters.minAge || p.age > state.filters.maxAge) {
+          return false;
+        }
+        if (state.filters.city.trim() && !p.city.toLowerCase().includes(state.filters.city.trim().toLowerCase())) {
+          return false;
+        }
+        if (
+          state.filters.education.trim() &&
+          !p.education.toLowerCase().includes(state.filters.education.trim().toLowerCase())
+        ) {
+          return false;
+        }
+        if (
+          state.filters.profession.trim() &&
+          !p.profession.toLowerCase().includes(state.filters.profession.trim().toLowerCase())
+        ) {
+          return false;
+        }
+        if (state.filters.maritalStatus !== "ALL" && p.maritalStatus !== state.filters.maritalStatus) {
+          return false;
+        }
+        return true;
+      });
+    }
+
+    function renderTopBar() {
+      const remaining = getRemainingChatQuota();
+      const modeBadge =
+        state.freeMessagesRemaining > 0
+          ? t(`${state.freeMessagesRemaining} मुफ़्त मैसेज शेष`, `${state.freeMessagesRemaining} Free Messages Left`)
+          : state.activePlan
+          ? t(`Prime ₹${state.activePlan.price}`, `Prime ₹${state.activePlan.price}`)
+          : t("Prime आवश्यक", "Prime Needed");
+
+      return `
+        <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 sticky top-3 z-30">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-indigo-600 flex items-center justify-center font-bold text-lg shadow-lg">
+              BM
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="font-bold text-base sm:text-lg tracking-tight">
+                  ${t("बंधन मैरिज (Bandhan Marriage)", "Bandhan Marriage")}
+                </h1>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                  ${modeBadge}
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">
+                ${t("स्मार्टफ़ोन कैमरा-बोकेह डेमो • OTP व पेमेंट सिम्युलेटेड", "Camera-Bokeh Demo • Simulated OTP & Payment")}
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            ${
+              state.step === "app"
+                ? `<button onclick="state.activeTab='admin'; render();" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition">
+                    🛡️ ${t("एडमिन", "Admin")}
+                  </button>`
+                : ""
+            }
+            <button onclick="toggleLan

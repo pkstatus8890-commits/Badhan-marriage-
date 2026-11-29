@@ -7,15 +7,16 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f6fc;color:#202944}
-header{background:linear-gradient(120deg,#172554,#405bc4);color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:21px;font-weight:bold}
-button{border:0;padding:11px 14px;border-radius:10px;background:#3455bd;color:white;font-weight:bold;cursor:pointer;margin:3px}
+header{background:linear-gradient(120deg,#172554,#405bc4);color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.logo{font-size:20px;font-weight:bold}
+button{border:0;padding:11px 15px;border-radius:10px;background:#3455bd;color:white;font-weight:bold;cursor:pointer;margin:3px;font-size:14px;touch-action:manipulation}
+button:hover{filter:brightness(1.06)}
 button:disabled{opacity:.5;cursor:not-allowed}
 .gold{background:#e5b44e;color:#222}
-.white{background:white;color:#263b80}
+.white{background:white;color:#263b80;border:1px solid #d5dcf0}
 .red{background:#ffe9ee;color:#b52e50}
-input,select,textarea{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #dce1ed;border-radius:9px;font-size:15px;background:white}
-label{font-weight:bold;font-size:13px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #dce1ed;border-radius:9px;font-size:15px;background:white;color:#202944}
+label{font-weight:bold;font-size:13px;display:block}
 .container{max-width:1050px;margin:auto;padding:16px}
 .card{background:white;padding:17px;border-radius:16px;margin-bottom:15px;box-shadow:0 3px 15px #17255410}
 .hero{padding:22px;border-radius:18px;background:linear-gradient(120deg,#e4ebff,#fff4dc);margin-bottom:18px}
@@ -28,7 +29,7 @@ label{font-weight:bold;font-size:13px}
 .profile-info h3{margin:5px 0}
 .small{font-size:13px;color:#707991;line-height:1.7}
 .hidden{display:none!important}
-.tabs{display:flex;gap:5px;overflow-x:auto;padding:10px 0}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
 .tabs button{white-space:nowrap}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chat{background:#f4f6fc;padding:12px;border-radius:12px;min-height:150px;max-height:320px;overflow-y:auto}
@@ -36,10 +37,11 @@ label{font-weight:bold;font-size:13px}
 .mine{background:#e0e9ff;margin-left:auto;text-align:right}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .plan{border:1px solid #ddd;padding:17px;border-radius:14px;background:white}
-nav{position:fixed;bottom:0;left:0;background:white;width:100%;display:flex;justify-content:space-around;padding:8px 0;box-shadow:0 -3px 12px #0001;z-index:10}
-nav button{background:transparent;color:#263b80;padding:5px;font-size:12px}
-main{padding-bottom:85px}
+nav{position:fixed;bottom:0;left:0;background:white;width:100%;display:flex;justify-content:space-around;padding:8px 0;box-shadow:0 -3px 12px #0001;z-index:20}
+nav button{background:transparent;color:#263b80;padding:5px;font-size:12px;margin:0}
+main{padding-bottom:95px}
 .notice{background:#edf2ff;color:#29448e;padding:12px;border-radius:10px;font-size:13px;margin:10px 0}
+#statusBanner{position:fixed;bottom:62px;left:10px;right:10px;background:#172554;color:#fff;padding:8px 12px;border-radius:10px;font-size:12px;z-index:30;display:none}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.photo{height:120px}}
 @media(max-width:380px){.grid{grid-template-columns:1fr}}
 </style>
@@ -48,29 +50,29 @@ main{padding-bottom:85px}
 
 <header>
  <div class="logo">❤️ Bandhan Marriage</div>
- <button class="white" onclick="toggleLanguage()" id="language">हिंदी</button>
+ <button type="button" class="white" id="languageBtn">हिंदी</button>
 </header>
 
 <main class="container">
 <section id="login">
  <div class="card" style="max-width:450px;margin:35px auto">
-  <center>
-   <h1>❤️</h1>
-   <h2>Bandhan Marriage</h2>
-   <p id="subtitleText">Find Your Perfect Life Partner</p>
-  </center>
+  <div style="text-align:center">
+   <h1 style="margin:0">❤️</h1>
+   <h2 style="margin:8px 0 4px">Bandhan Marriage</h2>
+   <p id="subtitleText" style="margin-top:0">Find Your Perfect Life Partner</p>
+  </div>
   <div id="phoneBox">
-   <label id="mobileLabel">Mobile Number</label>
+   <label for="phone" id="mobileLabel">Mobile Number</label>
    <input id="phone" type="tel" maxlength="10" inputmode="numeric" placeholder="Enter 10 digit mobile number">
    <div class="notice" id="privacyNotice">Your phone number will remain private.</div>
-   <button onclick="sendOTP()" id="continueBtn">Continue</button>
+   <button type="button" id="continueBtn">Continue</button>
   </div>
   <div id="otpBox" class="hidden">
-   <label>Enter OTP</label>
-   <input id="otp" maxlength="6" inputmode="numeric" placeholder="Enter 123456">
+   <label for="otp">Enter OTP</label>
+   <input id="otp" type="tel" maxlength="6" inputmode="numeric" placeholder="Enter 123456">
    <div class="notice">Demo OTP: <b>123456</b></div>
-   <button onclick="verifyOTP()">Verify OTP</button>
-   <button class="white" onclick="backToPhone()">Change Number</button>
+   <button type="button" id="verifyOtpBtn">Verify OTP</button>
+   <button type="button" class="white" id="backToPhoneBtn">Change Number</button>
   </div>
  </div>
 </section>
@@ -79,17 +81,17 @@ main{padding-bottom:85px}
  <div class="hero">
   <h1>Welcome to Bandhan ❤️</h1>
   <p>रिश्तों की नई शुरुआत, विश्वास के साथ।</p>
-  <button onclick="showPage('search')">Explore Profiles</button>
-  <button class="gold" onclick="showPage('edit')">Create Marriage Profile</button>
+  <button type="button" data-page="search" class="nav-trigger">Explore Profiles</button>
+  <button type="button" data-page="edit" class="gold nav-trigger">Create Marriage Profile</button>
  </div>
 
  <div class="tabs">
-  <button onclick="showPage('home')">Home</button>
-  <button onclick="showPage('search')">Search</button>
-  <button onclick="showPage('requests')">Requests</button>
-  <button onclick="showPage('chats')">Chats</button>
-  <button onclick="showPage('account')">My Account</button>
-  <button onclick="showPage('plans')">Plans</button>
+  <button type="button" data-page="home" class="nav-trigger">Home</button>
+  <button type="button" data-page="search" class="nav-trigger">Search</button>
+  <button type="button" data-page="requests" class="nav-trigger">Requests</button>
+  <button type="button" data-page="chats" class="nav-trigger">Chats</button>
+  <button type="button" data-page="account" class="nav-trigger">My Account</button>
+  <button type="button" data-page="plans" class="nav-trigger">Plans</button>
  </div>
 
  <div id="home" class="page">
@@ -97,7 +99,7 @@ main{padding-bottom:85px}
    <h2>❤️ Bandhan Marriage</h2>
    <p>Find genuine connections and meaningful relationships.</p>
    <div class="notice">सभी यूजर को शुरुआत में 7 Free Messages मिलेंगे। Chat केवल Request Accept होने के बाद होगी।</div>
-   <button onclick="showPage('search')">Browse Profiles</button>
+   <button type="button" data-page="search" class="nav-trigger">Browse Profiles</button>
   </div>
   <h3>Suggested Profiles</h3>
   <div class="grid" id="suggestions"></div>
@@ -106,21 +108,25 @@ main{padding-bottom:85px}
  <div id="search" class="page hidden">
   <div class="card">
    <h2>Search Marriage Profiles</h2>
-   <label>Community / Caste</label>
+   <label for="communityFilter">Community / Caste</label>
    <select id="communityFilter">
     <option value="">All Communities</option>
-    <option>Brahmin</option><option>Rajput</option><option>Vaishya</option><option>Patel</option><option>Other</option>
+    <option value="Brahmin">Brahmin</option>
+    <option value="Rajput">Rajput</option>
+    <option value="Vaishya">Vaishya</option>
+    <option value="Patel">Patel</option>
+    <option value="Other">Other</option>
    </select>
    <div class="fields">
-    <div><label>Gender</label><select id="genderFilter"><option value="">All</option><option>Male</option><option>Female</option></select></div>
-    <div><label>City</label><input id="cityFilter" placeholder="Enter City"></div>
-    <div><label>Minimum Age</label><input id="minAge" type="number" value="18"></div>
-    <div><label>Maximum Age</label><input id="maxAge" type="number" value="40"></div>
-    <div><label>Education</label><input id="educationFilter" placeholder="Education"></div>
-    <div><label>Profession</label><input id="professionFilter" placeholder="Profession"></div>
+    <div><label for="genderFilter">Gender</label><select id="genderFilter"><option value="">All</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
+    <div><label for="cityFilter">City</label><input id="cityFilter" placeholder="Enter City"></div>
+    <div><label for="minAge">Minimum Age</label><input id="minAge" type="number" value="18"></div>
+    <div><label for="maxAge">Maximum Age</label><input id="maxAge" type="number" value="40"></div>
+    <div><label for="educationFilter">Education</label><input id="educationFilter" placeholder="Education"></div>
+    <div><label for="professionFilter">Profession</label><input id="professionFilter" placeholder="Profession"></div>
    </div>
-   <button onclick="filterProfiles()">Apply Filters</button>
-   <button class="white" onclick="resetFilters()">Reset</button>
+   <button type="button" id="applyFilterBtn">Apply Filters</button>
+   <button type="button" class="white" id="resetFilterBtn">Reset</button>
   </div>
   <div class="grid" id="profileList"></div>
  </div>
@@ -138,15 +144,15 @@ main{padding-bottom:85px}
   <div class="card">
    <h2>My Account</h2>
    <div id="accountDetails"></div>
-   <button onclick="editBasic()">Edit Basic Details</button>
-   <button onclick="showPage('edit')">Marriage Profile / Edit</button>
+   <button type="button" id="editBasicBtn">Edit Basic Details</button>
+   <button type="button" data-page="edit" class="nav-trigger">Marriage Profile / Edit</button>
   </div>
   <div class="card">
    <h3>Privacy</h3>
    <p>Your mobile number is never displayed to other members.</p>
    <p>Chat requires mutual acceptance.</p>
   </div>
-  <button onclick="logout()" class="red">Logout</button>
+  <button type="button" id="logoutBtn" class="red">Logout</button>
  </div>
 
  <div id="edit" class="page hidden">
@@ -155,7 +161,7 @@ main{padding-bottom:85px}
    <p class="small">* Required fields</p>
    <form id="marriageForm">
     <div class="fields">
-     <div><label>Profile For *</label><select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+     <div><label>Profile For *</label><select name="gender" required><option value="">Select</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
      <div><label>Age *</label><input name="age" type="number" min="18" required></div>
      <div><label>Full Name *</label><input name="name" required></div>
      <div><label>Photo</label><input id="photoInput" type="file" accept="image/*"></div>
@@ -167,7 +173,7 @@ main{padding-bottom:85px}
      <div><label>State</label><input name="state"></div>
      <div><label>Education *</label><input name="education" required></div>
      <div><label>Job / Business</label><input name="profession"></div>
-     <div><label>Marital Status</label><select name="status"><option>Never Married</option><option>Divorced</option><option>Widowed</option></select></div>
+     <div><label>Marital Status</label><select name="status"><option value="Never Married">Never Married</option><option value="Divorced">Divorced</option><option value="Widowed">Widowed</option></select></div>
      <div><label>Preferred Age Range</label><input name="ageRange" placeholder="25-30"></div>
      <div><label>Family Information</label><input name="family"></div>
      <div><label>Hobbies</label><input name="hobbies"></div>
@@ -187,201 +193,248 @@ main{padding-bottom:85px}
  <div id="plans" class="page hidden">
   <div class="hero"><h2>Choose Your Chat Plan</h2><p>सभी को 7 Free Messages मिलेंगे।</p></div>
   <div class="plans">
-   <div class="plan"><h3>Limited Chat</h3><h1>₹200</h1><p>30 Total Messages</p><button onclick="buyPlan('limited')">Choose</button></div>
-   <div class="plan"><h3>More Chat</h3><h1>₹500</h1><p>100 Total Messages</p><button onclick="buyPlan('more')">Choose</button></div>
-   <div class="plan" style="border:2px solid #e5b44e"><h3>⭐ PRIME</h3><h1>₹1000</h1><p>Unlimited Messages</p><p>Full Profile View</p><button class="gold" onclick="buyPlan('prime')">Choose Prime</button></div>
+   <div class="plan"><h3>Limited Chat</h3><h1>₹200</h1><p>30 Total Messages</p><button type="button" class="plan-btn" data-plan="limited">Choose</button></div>
+   <div class="plan"><h3>More Chat</h3><h1>₹500</h1><p>100 Total Messages</p><button type="button" class="plan-btn" data-plan="more">Choose</button></div>
+   <div class="plan" style="border:2px solid #e5b44e"><h3>⭐ PRIME</h3><h1>₹1000</h1><p>Unlimited Messages</p><p>Full Profile View</p><button type="button" class="gold plan-btn" data-plan="prime">Choose Prime</button></div>
   </div>
   <div class="notice">Prime में पूरी प्रोफाइल दिखेगी, लेकिन Chat के लिए सामने वाले की Request Accept करना जरूरी होगा।</div>
  </div>
 
  <div id="chatWindow" class="page hidden">
   <div class="card">
-   <button class="white" onclick="showPage('chats')">← Back to Chats</button>
+   <button type="button" class="white nav-trigger" data-page="chats">← Back to Chats</button>
    <h2 id="chatHeading">Conversation</h2>
    <div class="chat" id="messages"></div>
-   <input id="messageInput" placeholder="Write a message..." onkeypress="if(event.key==='Enter')sendMessage()">
-   <button onclick="sendMessage()">Send</button>
+   <input id="messageInput" placeholder="Write a message...">
+   <button type="button" id="sendMsgBtn">Send</button>
   </div>
  </div>
 </section>
 </main>
 
+<div id="statusBanner"></div>
+
 <nav id="bottomNav" class="hidden">
- <button onclick="showPage('home')">🏠<br>Home</button>
- <button onclick="showPage('search')">🔍<br>Search</button>
- <button onclick="showPage('requests')">❤️<br>Requests</button>
- <button onclick="showPage('chats')">💬<br>Chats</button>
- <button onclick="showPage('account')">👤<br>Profile</button>
+ <button type="button" data-page="home" class="nav-trigger">🏠<br>Home</button>
+ <button type="button" data-page="search" class="nav-trigger">🔍<br>Search</button>
+ <button type="button" data-page="requests" class="nav-trigger">❤️<br>Requests</button>
+ <button type="button" data-page="chats" class="nav-trigger">💬<br>Chats</button>
+ <button type="button" data-page="account" class="nav-trigger">👤<br>Profile</button>
 </nav>
 
 <script>
-const $=id=>document.getElementById(id);
-let currentUser=null,activeChat=null,selectedPhoto='',isHindi=false;
-let requests=[],messages=[],profiles=[],plans={},freeMessages={};
-const demoProfiles=[
- {id:1,name:"Aarav Sharma",gender:"Male",age:29,city:"Jaipur",education:"MBA",community:"Brahmin",religion:"Hindu",profession:"Business",photo:"👨🏻"},
- {id:2,name:"Priya Verma",gender:"Female",age:26,city:"Bengaluru",education:"M.Tech",community:"Vaishya",religion:"Hindu",profession:"Engineer",photo:"👩🏻"},
- {id:3,name:"Rohan Patel",gender:"Male",age:31,city:"Ahmedabad",education:"B.Com",community:"Patel",religion:"Hindu",profession:"Business",photo:"👨🏽"},
- {id:4,name:"Ananya Singh",gender:"Female",age:27,city:"Udaipur",education:"MBBS",community:"Rajput",religion:"Hindu",profession:"Doctor",photo:"👩🏽"}
-];
+(function(){
+  const $ = id => document.getElementById(id);
+  let currentUser = null, activeChat = null, selectedPhoto = '', isHindi = false, tempPhone = '';
+  let requests = [], messages = [], profiles = [], plans = {}, freeMessages = {};
 
-function escapeHTML(str){
- return String(str||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-}
+  const demoProfiles = [
+    {id:1,name:"Aarav Sharma",gender:"Male",age:29,city:"Jaipur",education:"MBA",community:"Brahmin",religion:"Hindu",profession:"Business",photo:"👨🏻"},
+    {id:2,name:"Priya Verma",gender:"Female",age:26,city:"Bengaluru",education:"M.Tech",community:"Vaishya",religion:"Hindu",profession:"Engineer",photo:"👩🏻"},
+    {id:3,name:"Rohan Patel",gender:"Male",age:31,city:"Ahmedabad",education:"B.Com",community:"Patel",religion:"Hindu",profession:"Business",photo:"👨🏽"},
+    {id:4,name:"Ananya Singh",gender:"Female",age:27,city:"Udaipur",education:"MBBS",community:"Rajput",religion:"Hindu",profession:"Doctor",photo:"👩🏽"}
+  ];
 
-function toggleLanguage(){
- isHindi=!isHindi;
- $('language').textContent=isHindi?'English':'हिंदी';
- $('subtitleText').textContent=isHindi?'अपना परफेक्ट जीवनसाथी खोजें':'Find Your Perfect Life Partner';
- $('mobileLabel').textContent=isHindi?'मोबाइल नंबर':'Mobile Number';
- $('phone').placeholder=isHindi?'10 अंकों का मोबाइल नंबर डालें':'Enter 10 digit mobile number';
- $('privacyNotice').textContent=isHindi?'आपका फ़ोन नंबर हमेशा गोपनीय रहेगा।':'Your phone number will remain private.';
- $('continueBtn').textContent=isHindi?'आगे बढ़ें':'Continue';
-}
+  function showNotice(msg){
+    const banner = $('statusBanner');
+    if(!banner) return;
+    banner.textContent = msg;
+    banner.style.display = 'block';
+    clearTimeout(showNotice._t);
+    showNotice._t = setTimeout(()=>{ banner.style.display = 'none'; }, 3500);
+  }
 
-function loadData(){
- try{
-  requests=JSON.parse(localStorage.getItem('bandhanRequests')||'[]');
-  messages=JSON.parse(localStorage.getItem('bandhanMessages')||'[]');
-  profiles=JSON.parse(localStorage.getItem('bandhanProfiles')||'null')||demoProfiles;
-  plans=JSON.parse(localStorage.getItem('bandhanPlans')||'{}');
-  freeMessages=JSON.parse(localStorage.getItem('bandhanFree')||'{}');
- }catch(e){profiles=demoProfiles;requests=[];messages=[];plans={};freeMessages={};}
-}
+  window.addEventListener('error', e => {
+    showNotice('Error: ' + (e.message || 'Unknown error'));
+  });
 
-function saveData(){
- localStorage.setItem('bandhanUser',JSON.stringify(currentUser));
- localStorage.setItem('bandhanRequests',JSON.stringify(requests));
- localStorage.setItem('bandhanMessages',JSON.stringify(messages));
- localStorage.setItem('bandhanProfiles',JSON.stringify(profiles));
- localStorage.setItem('bandhanPlans',JSON.stringify(plans));
- localStorage.setItem('bandhanFree',JSON.stringify(freeMessages));
-}
+  function escapeHTML(str){
+    return String(str || '').replace(/[&<>"']/g, m => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[m]));
+  }
 
-function sendOTP(){
- const phone=$('phone').value.trim();
- if(!/^[6-9][0-9]{9}$/.test(phone)){alert('कृपया सही 10 अंकों का मोबाइल नंबर डालें।');return;}
- sessionStorage.setItem('demoPhone',phone);
- $('phoneBox').classList.add('hidden');
- $('otpBox').classList.remove('hidden');
-}
+  function safeStorageGet(key, fallback){
+    try{
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    }catch(_){
+      return fallback;
+    }
+  }
 
-function backToPhone(){
- $('otpBox').classList.add('hidden');
- $('phoneBox').classList.remove('hidden');
-}
+  function safeStorageSet(key, val){
+    try{
+      localStorage.setItem(key, JSON.stringify(val));
+    }catch(_){}
+  }
 
-function verifyOTP(){
- if($('otp').value.trim()!=='123456'){alert('गलत OTP। Demo OTP 123456 है।');return;}
- const phone=sessionStorage.getItem('demoPhone');
- if(!phone){alert('पहले मोबाइल नंबर डालें।');backToPhone();return;}
- const saved=JSON.parse(localStorage.getItem('bandhanUser')||'null');
- currentUser=saved&&saved.phone===phone?saved:{id:Date.now(),phone,name:'',age:'',city:'',gender:'',profileId:null};
- loadData();
- saveData();
- $('login').classList.add('hidden');
- $('application').classList.remove('hidden');
- $('bottomNav').classList.remove('hidden');
- showPage('home');
-}
+  function loadData(){
+    requests = safeStorageGet('bandhanRequests', []);
+    messages = safeStorageGet('bandhanMessages', []);
+    profiles = safeStorageGet('bandhanProfiles', null) || demoProfiles.slice();
+    plans = safeStorageGet('bandhanPlans', {});
+    freeMessages = safeStorageGet('bandhanFree', {});
+  }
 
-function logout(){
- localStorage.removeItem('bandhanUser');
- currentUser=null;
- $('application').classList.add('hidden');
- $('bottomNav').classList.add('hidden');
- $('login').classList.remove('hidden');
- $('phoneBox').classList.remove('hidden');
- $('otpBox').classList.add('hidden');
- $('phone').value='';$('otp').value='';
-}
+  function saveData(){
+    safeStorageSet('bandhanUser', currentUser);
+    safeStorageSet('bandhanRequests', requests);
+    safeStorageSet('bandhanMessages', messages);
+    safeStorageSet('bandhanProfiles', profiles);
+    safeStorageSet('bandhanPlans', plans);
+    safeStorageSet('bandhanFree', freeMessages);
+  }
 
-function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
- $(id).classList.remove('hidden');
- if(id==='home')renderSuggestions();
- if(id==='search')renderProfiles();
- if(id==='requests')renderRequests();
- if(id==='chats')renderChats();
- if(id==='account')renderAccount();
-}
+  function toggleLanguage(){
+    isHindi = !isHindi;
+    $('languageBtn').textContent = isHindi ? 'English' : 'हिंदी';
+    $('subtitleText').textContent = isHindi ? 'अपना परफेक्ट जीवनसाथी खोजें' : 'Find Your Perfect Life Partner';
+    $('mobileLabel').textContent = isHindi ? 'मोबाइल नंबर' : 'Mobile Number';
+    $('phone').placeholder = isHindi ? '10 अंकों का मोबाइल नंबर डालें' : 'Enter 10 digit mobile number';
+    $('privacyNotice').textContent = isHindi ? 'आपका फ़ोन नंबर हमेशा गोपनीय रहेगा।' : 'Your phone number will remain private.';
+    $('continueBtn').textContent = isHindi ? 'आगे बढ़ें' : 'Continue';
+    showNotice(isHindi ? 'भाषा हिंदी में बदली गई' : 'Language switched to English');
+  }
 
-function myProfile(){return profiles.find(p=>p.id===currentUser.profileId);}
-function hasRequest(id){return requests.find(r=>(r.from===currentUser.id&&r.to===id)||(r.to===currentUser.id&&r.from===id));}
-function isAccepted(id){return requests.some(r=>r.status==='accepted'&&((r.from===currentUser.id&&r.to===id)||(r.to===currentUser.id&&r.from===id)));}
+  function sendOTP(){
+    const phone = $('phone').value.replace(/\D/g, '').trim();
+    if(!/^[6-9][0-9]{9}$/.test(phone)){
+      alert('कृपया सही 10 अंकों का मोबाइल नंबर डालें (6-9 से शुरू होने वाले 10 अंक)।');
+      return;
+    }
+    tempPhone = phone;
+    try{ sessionStorage.setItem('demoPhone', phone); }catch(_){}
+    $('phoneBox').classList.add('hidden');
+    $('otpBox').classList.remove('hidden');
+    $('otp').focus();
+    showNotice('OTP बॉक्स खुल गया है। Demo OTP: 123456');
+  }
 
-function renderPhoto(photo){
- return photo&&photo.startsWith('data:image')?`<img src="${photo}" alt="Profile">`:(photo||'🙂');
-}
+  function backToPhone(){
+    $('otpBox').classList.add('hidden');
+    $('phoneBox').classList.remove('hidden');
+  }
 
-function profileCard(p){
- const req=hasRequest(p.id),prime=plans[currentUser.id]==='prime';
- return `<div class="profile"><div class="photo">${renderPhoto(p.photo)}</div><div class="profile-info">
- <h3>${escapeHTML(p.name)}</h3><div class="small">${p.age} Years • ${escapeHTML(p.city)}<br>${escapeHTML(p.education)} • ${escapeHTML(p.community)}</div>
- <button onclick="viewProfile(${p.id})">View Profile</button>
- ${req?'<button disabled>Request Exists</button>':`<button onclick="sendRequest(${p.id})">Interested ❤️</button>`}
- ${isAccepted(p.id)?`<button onclick="openChat(${p.id})">Chat</button>`:''}
- ${!prime&&!isAccepted(p.id)?'<p class="small">🔒 Full details locked</p>':''}
- </div></div>`;
-}
+  function verifyOTP(){
+    const otpVal = $('otp').value.trim();
+    if(otpVal !== '123456'){
+      alert('गलत OTP। Demo OTP 123456 डालें।');
+      return;
+    }
+    let phone = tempPhone;
+    if(!phone){
+      try{ phone = sessionStorage.getItem('demoPhone') || ''; }catch(_){}
+    }
+    if(!phone){
+      alert('पहले मोबाइल नंबर डालें।');
+      backToPhone();
+      return;
+    }
+    const saved = safeStorageGet('bandhanUser', null);
+    currentUser = (saved && saved.phone === phone)
+      ? saved
+      : {id: Date.now(), phone, name:'', age:'', city:'', gender:'', profileId:null};
+    loadData();
+    saveData();
+    $('login').classList.add('hidden');
+    $('application').classList.remove('hidden');
+    $('bottomNav').classList.remove('hidden');
+    showPage('home');
+  }
 
-function renderSuggestions(){
- $('suggestions').innerHTML=profiles.filter(p=>p.id!==currentUser.profileId).slice(0,3).map(profileCard).join('')||'No profiles available';
-}
+  function logout(){
+    try{ localStorage.removeItem('bandhanUser'); }catch(_){}
+    currentUser = null;
+    activeChat = null;
+    $('application').classList.add('hidden');
+    $('bottomNav').classList.add('hidden');
+    $('login').classList.remove('hidden');
+    $('phoneBox').classList.remove('hidden');
+    $('otpBox').classList.add('hidden');
+    $('phone').value = '';
+    $('otp').value = '';
+  }
 
-function renderProfiles(){
- $('profileList').innerHTML=profiles.filter(p=>p.id!==currentUser.profileId).map(profileCard).join('')||'No profiles available';
- renderSuggestions();
-}
+  function showPage(pageId){
+    if(!pageId || !$(pageId)) return;
+    document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+    $(pageId).classList.remove('hidden');
+    if(pageId === 'home') renderSuggestions();
+    if(pageId === 'search') renderProfiles();
+    if(pageId === 'requests') renderRequests();
+    if(pageId === 'chats') renderChats();
+    if(pageId === 'account') renderAccount();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
 
-function filterProfiles(){
- const c=$('communityFilter').value,g=$('genderFilter').value,city=$('cityFilter').value.toLowerCase(),edu=$('educationFilter').value.toLowerCase(),job=$('professionFilter').value.toLowerCase();
- const min=Number($('minAge').value)||18,max=Number($('maxAge').value)||100;
- const result=profiles.filter(p=>p.id!==currentUser.profileId&&(!c||p.community===c)&&(!g||p.gender===g)&&(!city||p.city.toLowerCase().includes(city))&&p.age>=min&&p.age<=max&&(!edu||(p.education||'').toLowerCase().includes(edu))&&(!job||(p.profession||'').toLowerCase().includes(job)));
- $('profileList').innerHTML=result.length?result.map(profileCard).join(''):'No profiles found';
-}
+  function myProfile(){
+    return currentUser ? profiles.find(p => p.id === currentUser.profileId) : null;
+  }
 
-function resetFilters(){
- ['communityFilter','genderFilter','cityFilter','educationFilter','professionFilter'].forEach(id=>$(id).value='');
- $('minAge').value=18;$('maxAge').value=40;renderProfiles();
-}
+  function hasRequest(targetId){
+    if(!currentUser) return false;
+    return requests.some(r =>
+      (r.from === currentUser.id && r.to === targetId) ||
+      (r.to === currentUser.id && r.from === targetId)
+    );
+  }
 
-function sendRequest(id){
- if(hasRequest(id)){alert('Request already exists');return;}
- requests.push({id:Date.now(),from:currentUser.id,to:id,status:'pending'});
- saveData();alert('Interest Request Sent ❤️');renderProfiles();
-}
+  function isAccepted(targetId){
+    if(!currentUser) return false;
+    return requests.some(r =>
+      r.status === 'accepted' &&
+      ((r.from === currentUser.id && r.to === targetId) ||
+       (r.to === currentUser.id && r.from === targetId))
+    );
+  }
 
-function renderRequests(){
- const incoming=requests.filter(r=>r.to===currentUser.id),outgoing=requests.filter(r=>r.from===currentUser.id);
- $('receivedRequests').innerHTML=incoming.map(r=>{const p=profiles.find(x=>x.id===r.from);return `<div class="card"><b>${escapeHTML(p?.name||'Member')}</b><p>${r.status}</p>${r.status==='pending'?`<button onclick="acceptRequest(${r.id})">Accept</button><button class="red" onclick="declineRequest(${r.id})">Decline</button>`:r.status}</div>`;}).join('')||'No received requests';
- $('sentRequests').innerHTML=outgoing.map(r=>{const p=profiles.find(x=>x.id===r.to);return `<div class="card">${escapeHTML(p?.name||'Member')} — ${r.status}</div>`;}).join('')||'No sent requests';
-}
+  function renderPhoto(photo){
+    if(photo && String(photo).startsWith('data:image')){
+      return `<img src="${photo}" alt="Profile Photo">`;
+    }
+    return escapeHTML(photo || '🙂');
+  }
 
-function acceptRequest(id){const r=requests.find(x=>x.id===id);if(!r)return;r.status='accepted';saveData();alert('Request Accepted! Chat unlocked.');renderRequests();}
-function declineRequest(id){const r=requests.find(x=>x.id===id);if(!r)return;r.status='declined';saveData();renderRequests();}
+  function profileCard(p){
+    const req = hasRequest(p.id);
+    const prime = currentUser && plans[currentUser.id] === 'prime';
+    return `
+      <div class="profile">
+        <div class="photo">${renderPhoto(p.photo)}</div>
+        <div class="profile-info">
+          <h3>${escapeHTML(p.name)}</h3>
+          <div class="small">${escapeHTML(p.age)} Years • ${escapeHTML(p.city)}<br>${escapeHTML(p.education)} • ${escapeHTML(p.community)}</div>
+          <button type="button" data-action="view" data-id="${p.id}">View Profile</button>
+          ${req
+            ? '<button type="button" disabled>Request Exists</button>'
+            : `<button type="button" data-action="interest" data-id="${p.id}">Interested ❤️</button>`}
+          ${isAccepted(p.id)
+            ? `<button type="button" data-action="chat" data-id="${p.id}">Chat</button>`
+            : ''}
+          ${(!prime && !isAccepted(p.id))
+            ? '<p class="small">🔒 Full details locked</p>'
+            : ''}
+        </div>
+      </div>`;
+  }
 
-function viewProfile(id){
- const p=profiles.find(x=>x.id===id);if(!p)return;
- const full=plans[currentUser.id]==='prime'||isAccepted(id);
- let html=`<h2>${escapeHTML(p.name)}</h2><h3>${p.age} • ${escapeHTML(p.city)}</h3><p>${escapeHTML(p.education)} • ${escapeHTML(p.community)}</p>`;
- if(full){['religion','subcaste','profession','status','family','hobbies','preferredCity','preference','address','about'].forEach(k=>html+=`<p><b>${k}:</b> ${escapeHTML(p[k]||'Not provided')}</p>`);}
- else html+='<div class="notice">Private details locked. Send an interest request. Prime members can view full profile details.</div>';
- html+=isAccepted(id)?`<button onclick="openChat(${id})">Chat</button>`:`<button onclick="sendRequest(${id})">Interested ❤️</button>`;
- $('fullDetails').innerHTML=html;showPage('details');
-}
+  function renderSuggestions(){
+    const list = profiles.filter(p => !currentUser || p.id !== currentUser.profileId).slice(0, 3);
+    $('suggestions').innerHTML = list.map(profileCard).join('') || '<p>No profiles available</p>';
+  }
 
-$('photoInput').addEventListener('change',function(){
- const file=this.files[0];if(!file)return;
- if(file.size>1500000){alert('Photo must be smaller than 1.5 MB');this.value='';return;}
- const reader=new FileReader();reader.onload=()=>{selectedPhoto=reader.result;};reader.readAsDataURL(file);
-});
+  function renderProfiles(){
+    const list = profiles.filter(p => !currentUser || p.id !== currentUser.profileId);
+    $('profileList').innerHTML = list.map(profileCard).join('') || '<p>No profiles available</p>';
+    renderSuggestions();
+  }
 
-$('marriageForm').addEventListener('submit',function(e){
- e.preventDefault();
- const data=Object.fromEntries(new FormData(this).entries());
- if(Number(data.age)<18){alert('Age must be 18 or above');return;}
- const id=currentUser.profileId||Date.now(),old=profiles.find(p=>p.id===id)||{};
- const p={...old,...data,id,age:Number(data.age),photo:selectedPhoto||old.photo||'🙂'};
- const index=profiles.findIndex(x=>x.id===id);
- if(index>=0)profiles[index]=p;else pr
+  function filterProfiles(){
+    const c = $('communityFilter').value;
+    const g = $('genderFilter').value;
+    const city = $('cityFilter').value.trim().toLowerCase();
+    const edu = $('educationFilter').value.trim().toLowerCase();
+    const job = $('professionFilter').value.trim().toLowerCase();
+    const min = Number($('minAge').value) || 18;
+    const max = Number($('maxAge').value) |

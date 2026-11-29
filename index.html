@@ -1,592 +1,224 @@
 <!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bandhan Marriage (बंधन मैरिज) — Bilingual Matchmaking Demo</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-base: #090c14;
-      --glass-bg: rgba(255, 255, 255, 0.06);
-      --glass-border: rgba(255, 255, 255, 0.15);
-    }
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container": "#38131e", "on-surface-variant": "#d0c5af", "on-secondary": "#65061e", "error-container": "#93000a", "primary": "#f2ca50", "tertiary-fixed-dim": "#d4c78f", "on-tertiary-fixed": "#211b00", "primary-container": "#d4af37", "secondary-fixed": "#ffdadb", "on-primary": "#3c2f00", "surface-bright": "#562c38", "inverse-on-surface": "#4c242f", "on-primary-fixed-variant": "#574500", "primary-fixed": "#ffe088", "tertiary-container": "#c0b37d", "on-error-container": "#ffdad6", "surface-dim": "#290712", "on-primary-fixed": "#241a00", "surface-tint": "#e9c349", "tertiary-fixed": "#f1e3a9", "surface-container-high": "#441e29", "primary-fixed-dim": "#e9c349", "on-error": "#690005", "inverse-primary": "#735c00", "on-secondary-container": "#ff9da5", "on-tertiary": "#383006", "on-surface": "#ffd9e0", "tertiary": "#dccf96", "surface-variant": "#512833", "outline": "#99907c", "surface-container-low": "#330f1a", "secondary-container": "#872334", "on-secondary-fixed-variant": "#842132", "on-primary-container": "#554300", "on-tertiary-fixed-variant": "#4f471b", "surface": "#290712", "on-background": "#ffd9e0", "on-tertiary-container": "#4e451a", "error": "#ffb4ab", "secondary": "#ffb2b8", "secondary-fixed-dim": "#ffb2b8", "surface-container-lowest": "#22030d", "inverse-surface": "#ffd9e0", "background": "#290712", "surface-container-highest": "#512833", "on-secondary-fixed": "#40000e", "outline-variant": "#4d4635" }, borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, spacing: { "margin": "3rem", "space-xs": "0.25rem", "gutter-mobile": "1rem", "space-xl": "3rem", "gutter": "1.5rem", "space-lg": "1.75rem", "space-sm": "0.5rem", "margin-mobile": "1.25rem", "space-md": "1rem" }, fontFamily: { "body-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"], "title-lg": ["Playfair Display"], "label-sm": ["Plus Jakarta Sans"], "headline-sm": ["Playfair Display"], "label-lg": ["Plus Jakarta Sans"], "headline-lg": ["Playfair Display"], "headline-lg-mobile": ["Playfair Display"], "display-lg-mobile": ["Playfair Display"], "display-lg": ["Playfair Display"], "headline-md": ["Playfair Display"], "body-sm": ["Plus Jakarta Sans"] }, fontSize: { "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.02em", "fontWeight": "600" }], "title-lg": ["20px", { "lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.14em", "fontWeight": "600" }], "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.08em", "fontWeight": "600" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "500" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "500" }], "display-lg-mobile": ["38px", { "lineHeight": "46px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-lg": ["56px", { "lineHeight": "68px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "500" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }] } } } }</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#290712;color:#ffd9e0;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-      background-color: var(--bg-base);
-      color: #f8fafc;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    /* Ambient Camera Bokeh Background */
-    .bokeh-layer {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, #172038 0%, #090c14 60%, #05070d 100%);
-    }
-    .orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(55px);
-      opacity: 0.45;
-      animation: floatBokeh 14s ease-in-out infinite alternate;
-    }
-    .orb-1 { width: 340px; height: 340px; top: -60px; left: -50px; background: #ec4899; }
-    .orb-2 { width: 400px; height: 400px; bottom: -90px; right: -70px; background: #6366f1; animation-delay: -4s; }
-    .orb-3 { width: 260px; height: 260px; top: 42%; left: 55%; background: #f59e0b; opacity: 0.25; animation-delay: -8s; }
-    @keyframes floatBokeh {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(28px, -24px) scale(1.12); }
-    }
-    .glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--glass-border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .spring-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
-    }
-    .spring-card:hover {
-      transform: translateY(-4px) scale(1.01);
-      border-color: rgba(244, 114, 182, 0.45);
-    }
-    .focus-ring {
-      box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.45), 0 0 20px rgba(244, 114, 182, 0.2);
+      min-height: max(884px, 100dvh);
     }
   </style>
-</head>
-<body>
-  <!-- Camera Bokeh Backdrop -->
-  <div class="bokeh-layer" aria-hidden="true">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-
-  <!-- Firebase-Ready Config Hook (Add real config later without changing UI) -->
-  <script>
-    window.BANDHAN_CONFIG = {
-      appName: "Bandhan Marriage",
-      freeTrialMessages: 5,
-      firebase: { enabled: false, config: null }
-    };
-  </script>
-
-  <div id="app" class="max-w-6xl mx-auto px-4 pb-24 pt-4"></div>
-
-  <script>
-    const STORAGE_KEY = "bandhan_marriage_demo_v2";
-
-    const COMMUNITIES = [
-      { id: "ALL", hi: "सभी जाति / समुदाय", en: "All Communities" },
-      { id: "Vaishnav / Bairagi", hi: "वैष्णव / बैरागी", en: "Vaishnav / Bairagi" },
-      { id: "Brahmin", hi: "ब्राह्मण (Brahmin)", en: "Brahmin" },
-      { id: "Rajput", hi: "राजपूत (Rajput)", en: "Rajput" },
-      { id: "Agrawal / Jain", hi: "अग्रवाल / जैन", en: "Agrawal / Jain" },
-      { id: "Patel / Patidar", hi: "पटेल / पाटीदार", en: "Patel / Patidar" },
-      { id: "Yadav / Ahir", hi: "यादव / अहीर", en: "Yadav / Ahir" },
-      { id: "Sharma / Mishra", hi: "शर्मा / मिश्रा", en: "Sharma / Mishra" },
-      { id: "Other", hi: "अन्य समुदाय", en: "Other Community" }
-    ];
-
-    const PLANS = [
-      {
-        id: "plan_200",
-        price: 200,
-        quota: 25,
-        hiName: "लिमिटेड चैट",
-        enName: "Limited Chat",
-        hiDesc: "25 चैट मैसेज तक बातचीत",
-        enDesc: "Up to 25 chat messages"
-      },
-      {
-        id: "plan_500",
-        price: 500,
-        quota: 100,
-        hiName: "मोर चैट",
-        enName: "More Chat",
-        hiDesc: "100 चैट मैसेज + प्राथमिकता",
-        enDesc: "100 chat messages + priority"
-      },
-      {
-        id: "plan_1000",
-        price: 1000,
-        quota: 999999,
-        hiName: "फुल / प्राइम चैट",
-        enName: "Full / Prime Chat",
-        hiDesc: "अनलिमिटेड चैट + Prime बैज",
-        enDesc: "Unlimited chat + Prime badge"
-      }
-    ];
-
-    const INITIAL_PROFILES = [
-      {
-        id: "p1",
-        forGender: "Female",
-        name: "Ananya Sharma",
-        age: 25,
-        preferredAgeRange: "26 - 30",
-        photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80",
-        community: "Brahmin",
-        subCaste: "Gaur",
-        religion: "Hindu",
-        city: "Jaipur",
-        district: "Jaipur",
-        state: "Rajasthan",
-        fullAddress: "Vaishali Nagar, Jaipur, Rajasthan",
-        education: "MBA (Finance)",
-        profession: "Financial Analyst",
-        familyInfo: "Father is a retired bank officer, mother is a homemaker, one younger brother.",
-        maritalStatus: "Never Married",
-        hobbies: "Classical music, reading, cooking",
-        preferredCities: "Jaipur, Bengaluru, Pune",
-        partnerPreference: "Educated, family-oriented groom working in corporate or business.",
-        verified: true
-      },
-      {
-        id: "p2",
-        forGender: "Male",
-        name: "Rohan Vaishnav",
-        age: 27,
-        preferredAgeRange: "23 - 27",
-        photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
-        community: "Vaishnav / Bairagi",
-        subCaste: "Swami",
-        religion: "Hindu",
-        city: "Bengaluru",
-        district: "Bengaluru Urban",
-        state: "Karnataka",
-        fullAddress: "Rajajinagar, Bengaluru, Karnataka",
-        education: "B.Pharm & Business Diploma",
-        profession: "Pharmacy & Retail Entrepreneur",
-        familyInfo: "Joint-friendly values, parents living in Rajasthan, caring family.",
-        maritalStatus: "Never Married",
-        hobbies: "Bike rides, photography, fitness",
-        preferredCities: "Bengaluru, Jaipur, Bhilwara",
-        partnerPreference: "Understanding, respectful partner who values family and growth.",
-        verified: true
-      },
-      {
-        id: "p3",
-        forGender: "Female",
-        name: "Kavita Rathore",
-        age: 24,
-        preferredAgeRange: "25 - 29",
-        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-        community: "Rajput",
-        subCaste: "Rathore",
-        religion: "Hindu",
-        city: "Udaipur",
-        district: "Udaipur",
-        state: "Rajasthan",
-        fullAddress: "Fatehpura, Udaipur, Rajasthan",
-        education: "B.Arch",
-        profession: "Interior Architect",
-        familyInfo: "Traditional yet modern family; father runs a construction firm.",
-        maritalStatus: "Never Married",
-        hobbies: "Sketching, travel, heritage art",
-        preferredCities: "Udaipur, Jaipur, Ahmedabad",
-        partnerPreference: "Well-settled, honest, and supportive life partner.",
-        verified: false
-      },
-      {
-        id: "p4",
-        forGender: "Male",
-        name: "Siddharth Agrawal",
-        age: 28,
-        preferredAgeRange: "24 - 28",
-        photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-        community: "Agrawal / Jain",
-        subCaste: "Bansal",
-        religion: "Hindu",
-        city: "Indore",
-        district: "Indore",
-        state: "Madhya Pradesh",
-        fullAddress: "Vijay Nagar, Indore, Madhya Pradesh",
-        education: "Chartered Accountant (CA)",
-        profession: "Senior Tax Consultant",
-        familyInfo: "Nuclear family with strong values; parents based in Indore.",
-        maritalStatus: "Never Married",
-        hobbies: "Badminton, finance podcasts, travel",
-        preferredCities: "Indore, Mumbai, Bengaluru",
-        partnerPreference: "Smart, cheerful, and family-oriented match.",
-        verified: true
-      }
-    ];
-
-    function defaultState() {
-      return {
-        lang: "hi",
-        step: "phone", // phone | otp | app
-        phone: "",
-        generatedOtp: "",
-        account: null, // { name, age, gender, city }
-        marriageProfile: null,
-        selectedCommunity: "ALL",
-        activeTab: "browse", // browse | myprofile | chats | admin
-        filters: {
-          gender: "ALL",
-          minAge: 18,
-          maxAge: 60,
-          city: "",
-          education: "",
-          profession: "",
-          maritalStatus: "ALL"
-        },
-        profiles: INITIAL_PROFILES,
-        interestedIds: [],
-        freeMessagesRemaining: 5,
-        activePlan: null, // { id, price, quota, remaining }
-        messagesByProfile: {
-          p1: [{ sender: "them", text: "Namaste! Thanks for connecting on Bandhan Marriage." }]
-        },
-        activeChatId: "p1",
-        viewProfileId: null,
-        showPaywallModal: false,
-        selectedPlanId: "plan_200",
-        paymentStatusMsg: ""
-      };
+<style>
+    body {
+      min-height: max(884px, 100dvh);
     }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return defaultState();
-        return { ...defaultState(), ...JSON.parse(raw) };
-      } catch {
-        return defaultState();
-      }
-    }
-
-    let state = loadState();
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function t(hi, en) {
-      return state.lang === "hi" ? hi : en;
-    }
-
-    function getRemainingChatQuota() {
-      if (state.freeMessagesRemaining > 0) return state.freeMessagesRemaining;
-      if (state.activePlan && state.activePlan.remaining > 0) return state.activePlan.remaining;
-      return 0;
-    }
-
-    function consumeChatQuota() {
-      if (state.freeMessagesRemaining > 0) {
-        state.freeMessagesRemaining -= 1;
-        return true;
-      }
-      if (state.activePlan && state.activePlan.remaining > 0) {
-        state.activePlan.remaining -= 1;
-        return true;
-      }
-      return false;
-    }
-
-    function resetFreeTrial() {
-      state.freeMessagesRemaining = 5;
-      state.paymentStatusMsg = t(
-        "5 मुफ़्त मैसेज ट्रायल रीसेट हो गया है!",
-        "5 Free Trial Messages reset!"
-      );
-      saveState();
-      render();
-    }
-
-    function toggleLang() {
-      state.lang = state.lang === "hi" ? "en" : "hi";
-      document.documentElement.lang = state.lang;
-      saveState();
-      render();
-    }
-
-    function sendOtp(e) {
-      e.preventDefault();
-      const digits = state.phone.replace(/\D/g, "");
-      if (digits.length < 10) {
-        alert(t("कृपया मान्य 10 अंकों का मोबाइल नंबर दर्ज करें।", "Please enter a valid 10-digit mobile number."));
-        return;
-      }
-      state.phone = digits.slice(-10);
-      state.generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
-      state.step = "otp";
-      saveState();
-      render();
-    }
-
-    function verifyOtp(e) {
-      e.preventDefault();
-      const inputVal = document.getElementById("otpInput")?.value.trim();
-      if (!inputVal || inputVal.length < 4) {
-        alert(t("कृपया 4 अंकों का OTP दर्ज करें।", "Please enter the 4-digit OTP."));
-        return;
-      }
-      if (!state.account) {
-        state.account = {
-          name: "",
-          age: 25,
-          gender: "Male",
-          city: ""
-        };
-      }
-      state.step = "app";
-      saveState();
-      render();
-    }
-
-    function saveNormalAccount(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      state.account = {
-        name: fd.get("accName").trim(),
-        age: Number(fd.get("accAge")) || 25,
-        gender: fd.get("accGender"),
-        city: fd.get("accCity").trim()
-      };
-      saveState();
-      alert(t("Normal Account सेव हो गया!", "Normal Account saved!"));
-      render();
-    }
-
-    function handlePhotoUpload(inputEl, targetObj) {
-      const file = inputEl.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        targetObj.photo = reader.result;
-        saveState();
-        render();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveMarriageProfile(e) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const existingPhoto =
-        state.marriageProfile?.photo ||
-        "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=600&q=80";
-
-      const profileData = {
-        id: state.marriageProfile?.id || "user_" + Date.now(),
-        forGender: fd.get("forGender"),
-        name: fd.get("fullName").trim(),
-        age: Number(fd.get("age")) || 25,
-        preferredAgeRange: fd.get("preferredAgeRange").trim() || "24 - 29",
-        photo: state.tempPhoto || existingPhoto,
-        community: fd.get("community"),
-        subCaste: fd.get("subCaste").trim(),
-        religion: fd.get("religion").trim(),
-        city: fd.get("city").trim(),
-        district: fd.get("district").trim(),
-        state: fd.get("state").trim(),
-        fullAddress: fd.get("fullAddress").trim(),
-        education: fd.get("education").trim(),
-        profession: fd.get("profession").trim(),
-        familyInfo: fd.get("familyInfo").trim(),
-        maritalStatus: fd.get("maritalStatus"),
-        hobbies: fd.get("hobbies").trim(),
-        preferredCities: fd.get("preferredCities").trim(),
-        partnerPreference: fd.get("partnerPreference").trim(),
-        verified: state.marriageProfile?.verified || false
-      };
-
-      state.marriageProfile = profileData;
-      state.tempPhoto = null;
-
-      const idx = state.profiles.findIndex((p) => p.id === profileData.id);
-      if (idx >= 0) {
-        state.profiles[idx] = profileData;
-      } else {
-        state.profiles.unshift(profileData);
-      }
-
-      saveState();
-      alert(
-        t(
-          "आपकी Marriage Profile सफलतापूर्वक सेव और अपडेट हो गई है!",
-          "Your Marriage Profile has been saved and updated!"
-        )
-      );
-      render();
-    }
-
-    function toggleInterest(profileId) {
-      if (state.interestedIds.includes(profileId)) {
-        state.interestedIds = state.interestedIds.filter((id) => id !== profileId);
-      } else {
-        state.interestedIds.push(profileId);
-      }
-      saveState();
-      render();
-    }
-
-    function openChatFor(profileId) {
-      state.activeChatId = profileId;
-      state.activeTab = "chats";
-      if (getRemainingChatQuota() <= 0) {
-        state.showPaywallModal = true;
-      }
-      saveState();
-      render();
-    }
-
-    function sendChatMessage(e) {
-      e.preventDefault();
-      const input = document.getElementById("chatMessageInput");
-      const text = input?.value.trim();
-      if (!text) return;
-
-      if (!consumeChatQuota()) {
-        state.showPaywallModal = true;
-        saveState();
-        render();
-        return;
-      }
-
-      const pid = state.activeChatId || state.profiles[0]?.id;
-      if (!state.messagesByProfile[pid]) {
-        state.messagesByProfile[pid] = [];
-      }
-      state.messagesByProfile[pid].push({
-        sender: "me",
-        text,
-        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      });
-
-      input.value = "";
-      saveState();
-      render();
-    }
-
-    function completeSimulatedPayment(e) {
-      e.preventDefault();
-      const plan = PLANS.find((p) => p.id === state.selectedPlanId) || PLANS[0];
-      state.activePlan = {
-        id: plan.id,
-        price: plan.price,
-        quota: plan.quota,
-        remaining: plan.quota
-      };
-      state.showPaywallModal = false;
-      state.paymentStatusMsg = t(
-        `₹${plan.price} (${plan.hiName}) प्लान सफलतापूर्वक एक्टिव हो गया है (Simulated Payment)।`,
-        `₹${plan.price} (${plan.enName}) plan activated (Simulated Payment).`
-      );
-      saveState();
-      render();
-    }
-
-    function adminToggleVerify(id) {
-      const p = state.profiles.find((item) => item.id === id);
-      if (p) p.verified = !p.verified;
-      saveState();
-      render();
-    }
-
-    function adminDeleteProfile(id) {
-      state.profiles = state.profiles.filter((item) => item.id !== id);
-      if (state.marriageProfile?.id === id) state.marriageProfile = null;
-      saveState();
-      render();
-    }
-
-    function adminAssignPlan(planId) {
-      const plan = PLANS.find((p) => p.id === planId);
-      if (!plan) return;
-      state.activePlan = {
-        id: plan.id,
-        price: plan.price,
-        quota: plan.quota,
-        remaining: plan.quota
-      };
-      state.paymentStatusMsg = t(
-        `Admin द्वारा ₹${plan.price} प्लान लागू किया गया।`,
-        `₹${plan.price} plan assigned by Admin.`
-      );
-      saveState();
-      render();
-    }
-
-    function getFilteredProfiles() {
-      return state.profiles.filter((p) => {
-        if (state.selectedCommunity !== "ALL" && p.community !== state.selectedCommunity) {
-          return false;
-        }
-        if (state.filters.gender !== "ALL" && p.forGender !== state.filters.gender) {
-          return false;
-        }
-        if (p.age < state.filters.minAge || p.age > state.filters.maxAge) {
-          return false;
-        }
-        if (state.filters.city.trim() && !p.city.toLowerCase().includes(state.filters.city.trim().toLowerCase())) {
-          return false;
-        }
-        if (
-          state.filters.education.trim() &&
-          !p.education.toLowerCase().includes(state.filters.education.trim().toLowerCase())
-        ) {
-          return false;
-        }
-        if (
-          state.filters.profession.trim() &&
-          !p.profession.toLowerCase().includes(state.filters.profession.trim().toLowerCase())
-        ) {
-          return false;
-        }
-        if (state.filters.maritalStatus !== "ALL" && p.maritalStatus !== state.filters.maritalStatus) {
-          return false;
-        }
-        return true;
-      });
-    }
-
-    function renderTopBar() {
-      const remaining = getRemainingChatQuota();
-      const modeBadge =
-        state.freeMessagesRemaining > 0
-          ? t(`${state.freeMessagesRemaining} मुफ़्त मैसेज शेष`, `${state.freeMessagesRemaining} Free Messages Left`)
-          : state.activePlan
-          ? t(`Prime ₹${state.activePlan.price}`, `Prime ₹${state.activePlan.price}`)
-          : t("Prime आवश्यक", "Prime Needed");
-
-      return `
-        <header class="glass rounded-2xl px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-3 sticky top-3 z-30">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 to-indigo-600 flex items-center justify-center font-bold text-lg shadow-lg">
-              BM
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h1 class="font-bold text-base sm:text-lg tracking-tight">
-                  ${t("बंधन मैरिज (Bandhan Marriage)", "Bandhan Marriage")}
-                </h1>
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                  ${modeBadge}
-                </span>
-              </div>
-              <p class="text-xs text-slate-400">
-                ${t("स्मार्टफ़ोन कैमरा-बोकेह डेमो • OTP व पेमेंट सिम्युलेटेड", "Camera-Bokeh Demo • Simulated OTP & Payment")}
-              </p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2">
-            ${
-              state.step === "app"
-                ? `<button onclick="state.activeTab='admin'; render();" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 transition">
-                    🛡️ ${t("एडमिन", "Admin")}
-                  </button>`
-                : ""
-            }
-            <button onclick="toggleLan
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_4px_20px_rgba(0,0,0,0.4)] pt-safe"><div class="h-20 px-4 flex items-center justify-between gap-2"><div class="flex flex-col justify-center min-w-0"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[18px]">verified</span><span class="font-headline-sm text-primary tracking-wide truncate">कल्याणम्</span></div><span class="font-label-sm text-tertiary tracking-[0.2em] uppercase truncate">Kalyanam Imperial</span></div><div class="flex items-center gap-2"><button class="h-9 px-2.5 rounded-full bg-surface-container-high/90 flex items-center gap-1 text-on-surface"><span class="font-label-sm text-primary font-semibold">हिंदी</span><span class="text-outline text-label-sm">|</span><span class="font-label-sm text-on-surface-variant font-medium">ENG</span></button><button class="relative w-11 h-11 rounded-full bg-surface-container-high/70 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface-container-lowest"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-20 pb-24 bg-surface"><div class="flex flex-col w-full relative">
+<!-- Royal Ambient Glow & Ornamental Watermark -->
+<div class="fixed inset-0 pointer-events-none opacity-20 flex items-center justify-center overflow-hidden">
+<svg class="w-[520px] h-[520px] text-primary" fill="none" viewbox="0 0 200 200">
+<circle cx="100" cy="100" r="90" stroke="currentColor" stroke-dasharray="4 2" stroke-width="0.5"></circle>
+<circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="0.5"></circle>
+<path d="M100 20 L100 180 M20 100 L180 100 M43.4 43.4 L156.6 156.6 M43.4 156.6 L156.6 43.4" stroke="currentColor" stroke-width="0.3"></path>
+<polygon fill="none" points="100,38 116,84 162,100 116,116 100,162 84,116 38,100 84,84" stroke="currentColor" stroke-width="0.4"></polygon>
+</svg>
+</div>
+<!-- Aristocratic Chat Header Dossier -->
+<div class="sticky top-0 z-30 w-full bg-surface-container-lowest/95 backdrop-blur-md px-4 py-3 shadow-md flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Portrait of an elegant aristocratic Rajput bride Radhika Vashisht in bespoke champagne and vermillion raw silk lehenga with heritage jadau kundan jewelry, soft warm durbar lighting, regal poise, royal Jaipur durbar atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuAkYTVlFkO0KkN7PoVr0VfVfUT64aH_JT9uyNapsYuCUdjDde4K0BmmCLArLDzuluALTYs_6lJKQ7Xe49uWLyAagyFnbDaho6vgsULFlbXzDOx02EgvR0wpPq-QykmTzmSgNpXJZJKKaA2SAMM6d1oz0ipvPHbrspcX7oXvflpvcwUm4pdXPgVZABtJJne5LalAUs8slcT7kXEHJCX9LXdnhJzddW2z28lQXW4zyD"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-primary rounded-full flex items-center justify-center">
+<span class="w-1.5 h-1.5 bg-surface-container-lowest rounded-full animate-ping"></span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-primary tracking-wide truncate">राधिका वशिष्ठ</h2>
+<span class="material-symbols-outlined text-primary text-[17px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant truncate">
+            जयपुर राजघराना <span class="text-primary font-semibold">• 32/36 गुण मिलान</span>
+</p>
+</div>
+</div>
+<!-- Astrological Concordance Seal -->
+<div class="flex flex-col items-end">
+<div class="px-2.5 py-1 rounded-full bg-secondary-container/60 flex items-center gap-1 text-on-secondary">
+<span class="material-symbols-outlined text-[13px] text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed font-bold tracking-wider">अति-शुभ (89%)</span>
+</div>
+<span class="font-label-sm text-[10px] text-tertiary-fixed-dim/70 mt-0.5">नाड़ी व भकूट शुद्ध</span>
+</div>
+</div>
+<!-- Free Messages Meter Sub-Bar (Warning / Exhausted State) -->
+<div class="w-full bg-surface-container-high/90 rounded-lg p-2.5 flex items-center justify-between gap-3 shadow-inner">
+<div class="flex items-center gap-2 min-w-0">
+<div class="w-7 h-7 rounded-full bg-error-container/80 flex items-center justify-center text-error flex-shrink-0">
+<span class="material-symbols-outlined text-[16px]">lock_clock</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md text-error font-semibold">नि:शुल्क सीमा समाप्त</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase tracking-wider">(5 / 5 Used)</span>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant/80 truncate">5 मुफ़्त संदेश का कोटा समाप्त हो गया है</span>
+</div>
+</div>
+<button class="flex-shrink-0 px-2.5 py-1 rounded-md bg-primary-container text-on-primary font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm active:scale-95 transition-all" onclick="document.getElementById('primeModal').scrollIntoView({behavior: 'smooth'})">
+<span class="material-symbols-outlined text-[13px]">crown</span>
+<span>अनलॉक करें</span>
+</button>
+</div>
+</div>
+<!-- Astrological Confidentiality Declaration -->
+<div class="px-4 py-2.5 text-center flex items-center justify-center gap-1.5 opacity-75">
+<span class="material-symbols-outlined text-primary text-[14px]">shield</span>
+<span class="font-label-sm text-[11px] text-tertiary tracking-wide uppercase">कल्याणम् शाही एन्क्रिप्शन • End-to-End Confidential</span>
+</div>
+<!-- Chat History Stream -->
+<div class="flex flex-col gap-4 px-4 py-2 pb-6">
+<!-- Message 1 (Matched Candidate - Left) -->
+<div class="flex flex-col max-w-[85%] self-start gap-1">
+<div class="flex items-center gap-1.5 ml-1">
+<span class="font-label-sm text-label-sm text-tertiary font-medium">राधिका (जयपुर)</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant/60">02:15 PM</span>
+</div>
+<div class="relative bg-surface-container rounded-2xl rounded-tl-sm p-3.5 text-on-surface shadow-sm">
+<p class="font-body-md text-body-md leading-relaxed">
+          प्रणाम! आपका शाही प्रस्ताव सादर स्वीकार किया गया। क्या हम दोनों कुलों की प्राथमिकताओं एवं आगामी संस्कारों पर विचार कर सकते हैं?
+        </p>
+<span class="block mt-1 font-label-sm text-[10px] text-on-surface-variant/70 italic">
+          "Royal alliance inquiry initiated by Vashisht Family"
+        </span>
+</div>
+</div>
+<!-- Message 2 (User - Right) -->
+<div class="flex flex-col max-w-[85%] self-end gap-1">
+<div class="flex items-center justify-end gap-1.5 mr-1">
+<span class="font-label-sm text-[10px] text-on-surface-variant/60">02:18 PM</span>
+<span class="font-label-sm text-label-sm text-primary font-medium">आप (राजघराना कुल)</span>
+</div>
+<div class="relative bg-secondary-container/80 rounded-2xl rounded-tr-sm p-3.5 text-on-secondary shadow-sm">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+          सादर प्रणाम। जी बिल्कुल, हमारे परिवार को आपकी सांस्कृतिक गरिमा एवं प्रतिष्ठित पृष्ठभूमि अत्यंत सुरुचिपूर्ण लगी।
+        </p>
+<div class="flex justify-end items-center gap-1 mt-1 text-primary">
+<span class="font-label-sm text-[10px] text-tertiary-fixed-dim">संदेश 2/5</span>
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">done_all</span>
+</div>
+</div>
+</div>
+<!-- Message 3 (Matched Candidate - Left) -->
+<div class="flex flex-col max-w-[85%] self-start gap-1">
+<div class="flex items-center gap-1.5 ml-1">
+<span class="font-label-sm text-label-sm text-tertiary font-medium">राधिका (जयपुर)</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant/60">02:22 PM</span>
+</div>
+<div class="relative bg-surface-container rounded-2xl rounded-tl-sm p-3.5 text-on-surface shadow-sm">
+<p class="font-body-md text-body-md leading-relaxed">
+          बहुत आभार। क्या आपके कुलगुरु व परिवार ने हमारी पत्रिका व नाड़ी मिलान का विस्तृत अध्ययन देखा है?
+        </p>
+<div class="mt-2.5 pt-2 bg-surface-container-high/60 rounded-lg p-2 flex items-center justify-between text-tertiary">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[16px]">stars</span>
+<span class="font-label-sm text-label-sm text-primary">पत्रिका मिलान: 32/36</span>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant underline">दस्तावेज़ देखें</span>
+</div>
+</div>
+</div>
+<!-- Message 4 (User - Right) -->
+<div class="flex flex-col max-w-[85%] self-end gap-1">
+<div class="flex items-center justify-end gap-1.5 mr-1">
+<span class="font-label-sm text-[10px] text-on-surface-variant/60">02:25 PM</span>
+<span class="font-label-sm text-label-sm text-primary font-medium">आप</span>
+</div>
+<div class="relative bg-secondary-container/80 rounded-2xl rounded-tr-sm p-3.5 text-on-secondary shadow-sm">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+          हाँ, हमारे राजपुरोहित जी ने पत्रिका का अनुमोदन किया है। क्या हम सप्ताहांत पर ज़ूम या व्यक्तिगत पारिवारिक भेंट का विचार कर सकते हैं?
+        </p>
+<div class="flex justify-end items-center gap-1 mt-1 text-primary">
+<span class="font-label-sm text-[10px] text-tertiary-fixed-dim">संदेश 4/5</span>
+<span class="material-symbols-outlined text-[13px]" style="font-variation-settings: 'FILL' 1;">done_all</span>
+</div>
+</div>
+</div>
+<!-- Message 5 (User - 5th & Final Message Sent - Exhaustion Point) -->
+<div class="flex flex-col max-w-[88%] self-end gap-1.5">
+<div class="flex items-center justify-end gap-1.5 mr-1">
+<span class="px-1.5 py-0.2 rounded bg-error-container text-error font-label-sm text-[9px] font-bold">5वाँ मुफ़्त संदेश</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant/60">02:26 PM</span>
+<span class="font-label-sm text-label-sm text-primary font-medium">आप</span>
+</div>
+<div class="relative bg-secondary-container/90 rounded-2xl rounded-tr-sm p-3.5 text-on-secondary shadow-md">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed">
+          कृपया उपयुक्त समय बताएं जब दोनों परिवारों के अभिभावक एवं अग्रज भी इस शुभ चर्चा में सम्मिलित हो सकें।
+        </p>
+<div class="mt-2.5 pt-2 bg-surface-container-lowest/60 rounded px-2 py-1.5 flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-[14px]">lock_reset</span>
+<span class="font-label-sm text-[10px] font-semibold">अंतिम मुफ़्त संदेश प्रेषित</span>
+</div>
+<span class="font-label-sm text-[10px] text-primary">डिलिवर्ड</span>
+</div>
+</div>
+</div>
+<!-- Candidate Typing Indicator Locked Intercept -->
+<div class="flex items-center gap-2 max-w-[70%] self-start px-2 py-1.5 bg-surface-container-low/70 rounded-full">
+<div class="flex items-center gap-1 px-1">
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce"></span>
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:0.2s]"></span>
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:0.4s]"></span>
+</div>
+<span class="font-label-sm text-[11px] text-on-surface-variant italic">राधिका उत्तर लिख रही हैं...</span>
+<span class="material-symbols-outlined text-primary text-[13px] ml-auto">lock</span>
+</div>
+</div>
+<!-- ROYAL PRIME LOCK OVERLAY & PAYWALL SUITE -->
+<div class="relative mx-3 my-2 rounded-2xl bg-surface-container-high/95 p-4 shadow-2xl flex flex-col gap-4 backdrop-blur-xl" id="primeModal">
+<!-- Crest & Lock Badge -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+</div>
+<div>
+<span class="font-label-sm text-[10px] uppercase tracking-[0.2em] text-primary">कल्याणम् प्राइवेसी सुरक्षा</span>
+<h3 class="font-headline-sm text-headline-sm text-primary tracking-tight">5 नि:शुल्क संदेश सीमा समाप्त</h3>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-error font-label-sm text-[10px] font-bold">चैट लॉक</span>
+</div>
+<!-- Bilingual Explanatory Narrative -->
+<div class="bg-surface-container-lowest/80 rounded-xl p-3 flex flex-col gap-1.5">
+<p class="font-body-md text-body-md text-on-surface leading-snug">
+        शुभ एवं गंभीर वैवाहिक संवाद निर्बाध जारी रखने हेतु <span class="text-primary font-semibold">राजसी प्राइम (Kalyanam Prime)</span> में अपग्रेड करें।
+      </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant/90 leading-relaxed">
+        Unlock unlimited confidential chat, direct family phone access, and unredacted Kundali Milan dossiers.
+      </p>
+</div>
+<!-- Exclusive Prime Plans Interactive Selector -->
+<div class="grid grid-cols-2 gap-2.5" id="planSelector">
+<!-- Plan 1: Royal Prime (1 Month) -->
+<label class="cursor-pointer relative flex flex-col justify-between p-3 rounded-xl bg-surface-container-low transition-all duration-200 has-[:checked]:bg-secondary-container/90 has-[:checked]:shadow-md">
+<input class="sr-only" name="prime_plan" onchange="updatePaywallCta('₹500', '1 माह • 1 Month')" type="radio" value="500"/>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold">राजसी प्राइम</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">1 माह (30 Days)</span>
+<div class="mt-2 flex items-baseline gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">₹500</span>
+</div>
+</div>
+<div class="mt-2 pt-2 bg-surface-container-lowest/40 rounded p-1.5 text-[10px] text-tertiary-fixed-dim leading-tight">
+          ✓ असीमित चैट<br/>
+          ✓ 10 बायोडाटा शेयर
+        </div>
+</label>
+<!-- Plan 2: Imperial VIP (3 Month) [DEFAULT CHECKED] -->
+<label class="cursor-pointer relative flex flex-col justify-between p-3 rounded-xl bg-surface-container-low transition-all duration-200 has-[:checked]:bg-secondary-container/90 has-[:checked]:shadow-md">
+<span class="absolute -top-2 right-2 px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-[9px] font-extrabold tracking-wider uppercase">
+          सर्वाधिक लोकप्रिय
+        </span>
+<input checked="" class="sr-only" name="prime_plan" onchange="updatePaywallCta('₹1000', '3 माह • 3 M
